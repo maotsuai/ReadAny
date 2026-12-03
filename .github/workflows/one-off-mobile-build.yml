@@ -1,5 +1,5 @@
 name: One-off Mobile Build
-run-name: TTS background playback fix · iOS unsigned and Android APK · agent/adhd-test
+run-name: Upstream sync · iOS unsigned and Android APK · agent/adhd-test
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
     if: >-
       github.repository == 'maotsuai/ReadAny' &&
       github.ref == 'refs/heads/agent/adhd-test' &&
-      contains(github.event.head_commit.message, '[mobile-build-once:tts-20261026]')
+      contains(github.event.head_commit.message, '[mobile-build-once:upstream-20261203]')
     runs-on: macos-latest
     timeout-minutes: 90
     env:
@@ -84,14 +84,14 @@ jobs:
           cp -R "$APP_PATH" ipa/Payload/
           (
             cd ipa
-            ditto -c -k --sequesterRsrc --keepParent Payload "../../../ReadAny-tts-background-${GITHUB_SHA:0:7}-unsigned.ipa"
+            ditto -c -k --sequesterRsrc --keepParent Payload "../../../ReadAny-upstream-20261203-${GITHUB_SHA:0:7}-unsigned.ipa"
           )
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: ReadAny-tts-background-ios-unsigned
-          path: ReadAny-tts-background-*-unsigned.ipa
+          name: ReadAny-upstream-20261203-ios-unsigned
+          path: ReadAny-upstream-20261203-*-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
 
@@ -108,7 +108,7 @@ jobs:
     if: >-
       github.repository == 'maotsuai/ReadAny' &&
       github.ref == 'refs/heads/agent/adhd-test' &&
-      contains(github.event.head_commit.message, '[mobile-build-once:tts-20261026]')
+      contains(github.event.head_commit.message, '[mobile-build-once:upstream-20261203]')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -155,13 +155,13 @@ jobs:
         run: |
           APK_PATH=$(find android/app/build/outputs/apk/release -maxdepth 1 -type f -name "*.apk" -print -quit)
           test -n "$APK_PATH"
-          cp "$APK_PATH" "../../ReadAny-tts-background-${GITHUB_SHA:0:7}.apk"
+          cp "$APK_PATH" "../../ReadAny-upstream-20261203-${GITHUB_SHA:0:7}.apk"
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: ReadAny-tts-background-android-apk
-          path: ReadAny-tts-background-*.apk
+          name: ReadAny-upstream-20261203-android-apk
+          path: ReadAny-upstream-20261203-*.apk
           if-no-files-found: error
           retention-days: 14
 
