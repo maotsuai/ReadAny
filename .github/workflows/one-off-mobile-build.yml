@@ -1,5 +1,5 @@
 name: One-off Mobile Build
-run-name: Upstream sync · iOS unsigned and Android APK · agent/adhd-test
+run-name: ONNX download fix · iOS unsigned · agent/adhd-test
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
     if: >-
       github.repository == 'maotsuai/ReadAny' &&
       github.ref == 'refs/heads/agent/adhd-test' &&
-      contains(github.event.head_commit.message, '[mobile-build-once:upstream-20261203]')
+      contains(github.event.head_commit.message, '[ios-build-once:onnx-20261203]')
     runs-on: macos-latest
     timeout-minutes: 90
     env:

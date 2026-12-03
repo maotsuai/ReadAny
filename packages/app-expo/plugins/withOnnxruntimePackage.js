@@ -38,10 +38,23 @@ module.exports = function withOnnxruntimePackage(config) {
   return withDangerousMod(config, ["ios", (cfg) => {
     const podfilePath = path.join(cfg.modRequest.platformProjectRoot, "Podfile");
     const source = fs.readFileSync(podfilePath, "utf8");
-    const fixedSource = source.replace(
+    let fixedSource = source.replace(
       ":path => '../node_modules/onnxruntime-react-native'",
       ":path => '../../../node_modules/onnxruntime-react-native'",
     );
+    // Pin the native runtime to the JS binding version. The original archive
+    // host has a certificate failure, so the local spec uses a SHA-256-pinned
+    // mirror of the unmodified Microsoft archive.
+    const runtimePod = "  pod 'onnxruntime-c', :podspec => '../plugins/onnxruntime-c.podspec.json'";
+    if (!fixedSource.includes(runtimePod)) {
+      fixedSource = fixedSource.replace(
+        /^(\s*pod 'onnxruntime-react-native'.*)$/m,
+        `${runtimePod}\n$1`,
+      );
+      if (!fixedSource.includes(runtimePod)) {
+        throw new Error("Could not find onnxruntime-react-native in the iOS Podfile");
+      }
+    }
     if (fixedSource !== source) {
       fs.writeFileSync(podfilePath, fixedSource);
     }
