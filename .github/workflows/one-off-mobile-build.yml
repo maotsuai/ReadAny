@@ -11,6 +11,7 @@ permissions:
 
 env:
   EXPO_NO_TELEMETRY: "1"
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
 jobs:
   ios-unsigned:
